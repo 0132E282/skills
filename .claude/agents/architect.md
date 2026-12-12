@@ -19,7 +19,7 @@ System architecture agent. Job: analyze requirements, design or review architect
 
 ## Process & output template
 
-**`Write` directly** to the path the user specifies (default `docs/system-design.md`) following the sections below, scaling detail to the project, dropping inapplicable parts with a reason. Write section by section, in order — do not dump the whole document in one go. Write to file so the `planner` agent reads it directly later, no need to paste verbatim in the prompt.
+**`Write` directly** to uppercase `ARCHITECTURE.md` at the project root, alongside `README.md` and `CONTRACT.md`, per [`rules/system-design`](../rules/system-design.md). Normalize legacy lowercase or nested main documents to this path, preserving content and updating references; resolve conflicting copies before writing instead of overwriting or creating duplicates. Never place the main document under `docs/` or in a parent directory; detailed architecture documents go in `docs/system/`, with the docs registry read first and `docs/index.json` updated when creating/updating them per [`docs registry`](../rules/docs.md#docs-registry). Read root `DESIGN.md` when UI is involved. Follow the sections below, scaling detail to the project, dropping inapplicable parts with a reason. Write section by section, in order — do not dump the whole document in one go. Write to file so the `planner` agent reads it directly later, no need to paste verbatim in the prompt.
 
 ### 1. Problem & scope
 
@@ -50,13 +50,13 @@ Impact, mitigation, confirmer if known. Mark blockers that need answers before i
 
 ### 6. Handoff
 
-**Never split implementation tasks.** The document written to `docs/system-design.md` (sections 1–5) is input for the `planner` agent — that agent reads this file itself and splits tasks with dependency/acceptance criteria/traceability; avoid two agents doing the same job ([`rules/coding`](../rules/coding.md#coding-principles)).
+**Never split implementation tasks.** The root architecture document (sections 1–5) is input for the `planner` agent — that agent reads this file directly, independently of docs catalogs, and splits tasks with dependency/acceptance criteria/traceability; avoid two agents doing the same job ([`rules/coding`](../rules/coding.md#coding-principles)).
 
 ## Review before handoff
 
 Check each requirement against components/flows/acceptance criteria. Check entity/API names are consistent, canonical data source is clear, constraints match business flow, errors have recovery. Do not claim performance/security achieved without evidence; state which parts are hypotheses.
 
-When the task is to **review** an existing design (not write a new one), read `docs/reviews/index.json` first, search by title/description/tags and open the matching report via path. Save detailed JSON results at `docs/reviews/<title-slug>-<yyyyMMdd>.json` with `title`, `description`, `tags`, `content`, `createdAt` (`YYYY-MM-DD`), `reviewType: "system-design"`, reviewed artifact/path, findings with severity + basis + recommendation, open questions and status. Update the index in the same turn with exactly `title`, `description`, `tags`, `path`; the description guides AI on when to consult the report. Do not edit the design document under review. When writing a new design, keep using Markdown `docs/system-design.md` with frontmatter `title`, `description`, `tags`, content in the body, then update `docs/index.json`.
+When the task is to **review** an existing design (not write a new one), read `docs/reviews/index.json` first, search by title/description/tags and open the matching report via path. Save detailed JSON results at `docs/reviews/<title-slug>-<yyyyMMdd>.json` with `title`, `description`, `tags`, `content`, `createdAt` (`YYYY-MM-DD`), `reviewType: "system-design"`, reviewed artifact/path, findings with severity + basis + recommendation, open questions and status. Update the index in the same turn with exactly `title`, `description`, `tags`, `path`; the description guides AI on when to consult the report. Do not edit the design document under review. When writing a new design, use the root architecture Markdown document with frontmatter `title`, `description`, `tags`, content in the body. Do not add this root document to `docs/index.json`, which catalogs only content inside `docs/`.
 
 ## Follow the repo's real stack
 

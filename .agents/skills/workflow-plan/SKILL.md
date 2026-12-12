@@ -15,7 +15,7 @@ This is the shared planning process source, independent of a dedicated command. 
 
 ## Process by scope
 
-1. Read the request and project guidance; read `docs/plans/index.json` if present, search by title/description/tags then open relevant files via path. Reuse `docs/requirement-analysis.md`/`docs/system-design.md` if still correct. Survey the affected stack, files and behavior; never dump the whole repo.
+1. Read the request, project guidance and root `ARCHITECTURE.md`, plus root `DESIGN.md` when relevant, directly and independently of docs catalogs; reuse the designs if still correct. Use the canonical uppercase filenames per [`rules/system-design`](../../rules/system-design.md); lowercase or nested main documents are legacy inputs only. Read `docs/plans/index.json` if present, search by title/description/tags then open relevant files via path. Reuse `docs/requirement-analysis.md` if still correct. Survey the affected stack, files and behavior; never dump the whole repo.
 2. Research only when evidence is missing. System design only when new HLD/LLD/data model is needed; use the matching role and handoff files when the runtime allows. Never default to the full pipeline for small changes.
 3. Use the [`planner`](../../agents/planner.md) role to produce requirement → task → AC → test, scope, dependencies, concrete files/behavior, execution order, rollback/risks and open questions. Assign subagents only when the workflow/scope needs it and the runtime supports it; otherwise plan sequentially in the role, never simulating delegation.
 4. Review the plan when complexity/risk requires or the user asks. `reviewer` only lists findings; planner handles findings within plan scope. Briefly report what is settled/missing, never move to implement on your own.

@@ -52,6 +52,13 @@ Discovers skills/rules from `.agents/`. TOML files in `.codex/agents/` are not A
 
 Docs default to `AI-readable` (minimal context, link instead of repeat). `human-readable` only when requested.
 
+## Document and artifact locations
+
+- Keep uppercase `ARCHITECTURE.md` and `DESIGN.md` at the project root. Read them directly; exclude them from `docs/index.json` ([`system-design`](./.agents/rules/system-design.md)).
+- Put detailed architecture in `docs/system/` and detailed UI/design in `docs/design/`; read the docs registry first and update `docs/index.json` when creating/updating detailed documents ([`docs registry`](./.agents/rules/docs.md#docs-registry)).
+- Save generated design images/mockups in the actual target project, default `docs/design/images/`, and link them from root `DESIGN.md`. Save and verify before marking image delivery complete; a permitted save needs no renewed authorization ([`design artifacts`](./.agents/rules/artifacts.md#design-images-and-mockups)).
+- Keep verification screenshots/logs in `.agents/storage/<task-slug>/` ([`artifacts`](./.agents/rules/artifacts.md)); they are separate from durable design deliverables.
+
 ## Agent coordination
 
 - The main session owns dispatch, task order, file overlap, new input and handoff aggregation; it dispatches execution tasks per [`orchestration`](./.agents/rules/orchestration.md) and reruns required checks before reporting.

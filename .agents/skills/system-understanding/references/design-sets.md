@@ -8,7 +8,7 @@ Chọn bộ tài liệu và sơ đồ theo loại dự án, không viết đủ 
 2. Lấy **Core** (mục dưới), rồi cộng bộ riêng của từng loại đã xác định.
 3. Bỏ mục không áp dụng theo độ phức tạp và yêu cầu thật; ghi lý do bỏ.
 4. Mỗi sơ đồ chỉ vẽ khi có ≥3 thành phần/bước, theo [diagrams.md](./diagrams.md).
-5. Đặt tài liệu chính `ARCHITECTURE.md` và `DESIGN.md` bên ngoài gốc dự án, cùng thư mục với `CLAUDE.md` và `CONTRACT.md` bên ngoài dự án. Chia bản thiết kế chi tiết theo loại vào `system/` (database, api, frontend, backend, infrastructure, security, devops) và `design/` (mỗi trang một file, `animations.md`, `images/`) trong dự án; phần chưa có căn cứ là giả định hoặc câu hỏi mở.
+5. Đặt tài liệu chính ở gốc dự án với tên viết hoa `ARCHITECTURE.md` và `DESIGN.md`, ngang hàng `README.md` và `CONTRACT.md`; không đặt bên trong `docs/` hoặc thư mục cha. Bản tên viết thường hoặc nằm lồng trong thư mục chỉ là đầu vào cũ: chuẩn hóa về tên viết hoa tại gốc, giữ nội dung và cập nhật tham chiếu, không tạo bản trùng hoặc tự ghi đè khi các bản mâu thuẫn. Chia bản thiết kế chi tiết theo loại vào `docs/system/` (database, api, frontend, backend, infrastructure, security, devops) và `docs/design/` (mỗi trang một file, `animations.md`, `images/`); đọc và cập nhật `docs/index.json` cho tài liệu chi tiết theo [`docs registry`](../../../rules/docs.md#docs-registry), không đưa hai tài liệu gốc vào catalog. Phần chưa có căn cứ là giả định hoặc câu hỏi mở.
 
 ## Phân loại dự án
 
@@ -54,4 +54,4 @@ Chọn bộ tài liệu và sơ đồ theo loại dự án, không viết đủ 
 - [ ] Phân biệt dữ kiện đã xác minh, giả định, câu hỏi mở
 - [ ] Bám design system/UI hiện có, không tự redesign
 - [ ] Môi trường (local/staging/production) tách secret; CI chạy lint/test/build trước deploy, có health check và rollback
-- [ ] Đã ghi `ARCHITECTURE.md`/`DESIGN.md` cạnh `CLAUDE.md`/`CONTRACT.md` bên ngoài gốc dự án, cùng tài liệu chi tiết theo loại vào `system/`, `design/` trong dự án
+- [ ] Đã ghi tài liệu chính `ARCHITECTURE.md` và `DESIGN.md` (tên viết hoa) ở gốc dự án, giữ nội dung khi chuẩn hóa bản cũ, cập nhật tham chiếu và đặt tài liệu chi tiết theo loại trong `docs/system/`, `docs/design/` với `docs/index.json` đồng bộ

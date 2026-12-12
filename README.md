@@ -51,6 +51,15 @@ A **change report** is required when a task is complete. Implementation follows 
 
 Antigravity reads the project `AGENTS.md` and shared `.agents/` resources directly.
 
+## Project document locations
+
+- `ARCHITECTURE.md`, `DESIGN.md`: uppercase main documents at project root.
+- `docs/system/`, `docs/design/`: detailed architecture and UI/design documents, indexed in `docs/index.json`; root main documents stay outside that catalog.
+- `docs/design/images/`: default for generated design images/mockups, saved and verified in the target project and linked from root `DESIGN.md`.
+- `.agents/storage/<task-slug>/`: temporary verification evidence, including screenshots/logs.
+
+Follow the shared [document and artifact guidance](./AGENTS.md#document-and-artifact-locations).
+
 ---
 
 ## Development
@@ -68,7 +77,7 @@ npm run design:lint -- path/to/DESIGN.md  # lint a design file
 npm run design:spec                        # print the design format spec
 ```
 
-Claude Code: `/design <url>` analyzes a site (pages, colors, components, animations) and writes `DESIGN.md` and `design/`; `/design path/to/DESIGN.md` sets up the tooling and lints it.
+Claude Code: `/design <url>` analyzes a site (pages, colors, components, animations) and writes root `DESIGN.md` and details in `docs/design/`; `/design path/to/DESIGN.md` sets up the tooling and lints it.
 
 Edit shared rules and skills in `.agents/`. Run the checks above after any configuration changes.
 

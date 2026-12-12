@@ -12,7 +12,7 @@ Build grounded understanding of an existing system before proposing changes. Thi
 
 ## Process
 
-1. Read `AGENTS.md`, `CLAUDE.md`, README, manifest/lockfile and the suitable doc menus (`docs/index.json`, `docs/plans/index.json`, `docs/testcases/index.json`, `docs/reviews/index.json` if present). Open the right handoff docs (`docs/requirement-analysis.md`, `docs/system-design.md`) or plan JSON in `docs/plans/` when the menu conditions match the task.
+1. Read `AGENTS.md`, `CLAUDE.md`, README, manifest/lockfile and root `ARCHITECTURE.md` directly, plus root `DESIGN.md` when relevant, independently of docs catalogs. These are the canonical uppercase filenames per [`rules/system-design`](../../rules/system-design.md); lowercase or nested main documents are legacy inputs only. Read the suitable doc menus (`docs/index.json`, `docs/plans/index.json`, `docs/testcases/index.json`, `docs/reviews/index.json` if present), then open the relevant `docs/requirement-analysis.md` or plan JSON in `docs/plans/` via its catalog entry.
 2. Identify stack, entry points, modules, services, jobs, CLI, routes and main dependencies from real files; never guess from directory names.
 3. Trace one representative flow from input → validation/auth → business logic → database/external service → output/side effect.
 4. Record boundaries and ownership: which module is responsible, which contract is used, where canonical data lives, which tenant/authz and transaction boundaries apply.

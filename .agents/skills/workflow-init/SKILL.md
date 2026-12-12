@@ -11,7 +11,7 @@ Use this workflow when the user invokes Claude `/init` or Codex `$workflow-init`
 
 - Operate on the current project root. Resolve it from the Git root when available; otherwise use the current directory. In a monorepo, use the current package unless the user names the whole repository.
 - Read existing project guidance, `CONTRACT.md`, manifests/lockfiles, representative source files, tests and CI configuration. Do not read secret values or scan `.env`, credential, key, generated, cache or dependency directories.
-- Create only missing files. Read and preserve existing `CLAUDE.md`, `AGENTS.md`, `CONTRACT.md`, `DESIGN.md`, `ARCHITECTURE.md` and `AGENT_ARCHITECTURE.md`; never replace them wholesale. If an existing contract lacks security protections, report the gaps without silently changing its terms.
+- Create only missing files; normalize legacy main design filenames/locations as specified below while preserving their content. Read and preserve existing `CLAUDE.md`, `AGENTS.md`, `CONTRACT.md`, `DESIGN.md`, `ARCHITECTURE.md` and `AGENT_ARCHITECTURE.md`; never replace them wholesale. If an existing contract lacks security protections, report the gaps without silently changing its terms.
 - Do not install dependencies, modify databases, deploy, publish, commit or push. Never include secrets or PII in generated instructions, design documents or Graphify output.
 
 ## Agent architecture tree
@@ -31,7 +31,7 @@ Use this workflow when the user invokes Claude `/init` or Codex `$workflow-init`
 1. If `CONTRACT.md` is missing, create a concise project contract grounded in the inspected project. Include scope boundaries; secrets and PII handling; authorization/tenant checks where applicable; real database read-only by default; approval for schema/data writes and external or irreversible side effects; and honest reporting of checks. Use placeholders only, never real credentials.
 2. If a contract exists, preserve it. Check it for the protections above and report any gaps or conflicts; do not silently rewrite project terms.
 3. Create a lean, evidence-based `DESIGN.md` from the real UI, routes and design system. Select only applicable sections from [`system-understanding/references/design-sets.md`](../system-understanding/references/design-sets.md); state assumptions and unknowns. Create `ARCHITECTURE.md` only when the project's type and complexity warrant it.
-4. Place the main design documents beside the project's external `CLAUDE.md` and `CONTRACT.md`, outside the project root, as specified by [`rules/system-design`](../../rules/system-design.md). If that guidance directory cannot be identified, ask for its location before writing design documents; do not guess a parent path.
+4. Place both main documents at the project root with uppercase filenames `ARCHITECTURE.md` and `DESIGN.md`, alongside `README.md` and `CONTRACT.md`, per [`rules/system-design`](../../rules/system-design.md). Normalize legacy lowercase or nested main documents to these paths, preserving content and updating references; resolve conflicting copies before writing rather than overwriting or creating duplicates. Read the root documents directly, independently of docs catalogs; do not add them to `docs/index.json` or create them under `docs/` or in a parent directory. Put detailed architecture in `docs/system/` and detailed UI/design in `docs/design/`; read the docs registry before selecting details and update `docs/index.json` when creating/updating them per [`docs registry`](../../rules/docs.md#docs-registry).
 
 ## Graphify
 

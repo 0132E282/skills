@@ -9,7 +9,7 @@ Read and follow [AGENTS.md](./AGENTS.md) before working.
 - `.claude/agents/*.md`: roles, tools, and model for Claude Code.
 - `.claude/commands/*.md`: slash commands `/git`, `/cleanup`, `/test`, `/debug`, `/report`, `/design`, `/graphify`, `/init`. `/review` is built-in (no command file).
 - `.claude/settings.json` and `.claude/hooks/`: Claude hooks; do not run automatically on Codex or Antigravity.
-- `.agents/storage/` is ignored; do not commit logs/temp files. `docs/` handoffs are deliverables.
+- Follow [document and artifact locations](./AGENTS.md#document-and-artifact-locations) for project docs, generated design images and verification evidence. `.agents/storage/` is ignored; do not commit logs/temp files. `docs/` handoffs are deliverables.
 
 ## Pipeline
 
